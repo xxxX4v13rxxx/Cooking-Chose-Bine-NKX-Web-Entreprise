@@ -1,0 +1,11 @@
+.distignore
+production.js
+node_modules
+src
+package.json
+package-lock.json
+.wp-env.json
+.git
+.gitignore
+.editorconfig
+readme.txt

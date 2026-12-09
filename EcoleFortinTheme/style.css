@@ -970,47 +970,6 @@ body.efc-course-page .ef-main > .wp-block-post-content {
     outline-offset: 5px;
 }
 
-.efc-hero {
-    position: relative;
-    height: min(900px, calc((100vw - 197px) * .724));
-    isolation: isolate;
-}
-
-.efc-hero-photo {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-}
-
-.efc-hero-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.efc-hero::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 70px;
-    background: linear-gradient(transparent, #4e6b70);
-    pointer-events: none;
-}
-
-.efc-page .efc-hero h1 {
-    position: absolute;
-    left: 72px;
-    bottom: 55px;
-    margin: 0;
-    color: white;
-    font-size: 48px;
-    line-height: 1.15;
-    font-weight: 700;
-    text-shadow: 0 2px 16px #0008;
-}
-
 .efc-overview {
     display: grid;
     grid-template-columns: 430fr 590fr;
@@ -1288,16 +1247,6 @@ body.efc-course-page .ef-footer {
 }
 
 @media (max-width:782px) {
-    .efc-hero {
-        height: clamp(280px,75vw,520px);
-    }
-
-    .efc-page .efc-hero h1 {
-        left: 24px;
-        bottom: 30px;
-        font-size: 36px;
-    }
-
     .efc-overview {
         display: flex;
         flex-direction: column;
@@ -1404,4 +1353,25 @@ body.efc-course-page .ef-footer {
         justify-content: center;
     }
 
+}
+
+.efc-template-hero > .ef-hero-label {
+    left: 72px;
+    bottom: 55px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+@media (max-width: 782px) {
+    .efc-template-hero {
+        height: clamp(280px, 75vw, 520px);
+        margin-top: 0;
+    }
+
+    .efc-template-hero > .ef-hero-label {
+        left: 24px;
+        bottom: 30px;
+        font-size: 36px;
+    }
 }

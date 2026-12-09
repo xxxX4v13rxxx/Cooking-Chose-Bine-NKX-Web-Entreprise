@@ -4,151 +4,755 @@
  * Version: 1.2.0
  * Text Domain: ecolefortin
  */
-:root { --ef-sidebar-width: 197px; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--wp--preset--color--custom-color-2); outline-offset: 4px; }
-.wp-site-blocks { padding: 0; }
-.wp-site-blocks > *, .ef-layout > *, .ef-main > * { margin-block: 0; }
-.ef-layout { min-height: 100vh; }
-.ef-header { position: fixed; inset: 0 auto 0 0; width: var(--ef-sidebar-width); z-index: 20; background: var(--wp--preset--color--custom-color-4); overflow-y: auto; }
-.ef-sidebar { padding-top: 44px; min-height: 100%; }
-.ef-brand { display: block; width: fit-content; margin-inline: auto; }
-.ef-brand-desktop { display: block; }
-.ef-brand-mobile { display: none; }
-.ef-navigation { margin-top: 47px; color: var(--wp--preset--color--custom-color-1); font-size: 20px; font-weight: 400; }
-.ef-navigation .wp-block-navigation__container { width: 100%; gap: 30px; }
-.ef-navigation .wp-block-navigation-item { width: 100%; }
-.ef-navigation .wp-block-navigation-item__content { display: block; width: 100%; padding: 10px 8px; text-align: center; text-decoration: none; }
-.ef-navigation .wp-block-navigation-item__content:hover, .ef-navigation .current-menu-item > a { background: var(--wp--preset--color--custom-color-6); color: var(--wp--preset--color--custom-color-3); }
-.ef-main { margin-left: var(--ef-sidebar-width); min-width: 0; min-height: 100vh; }
-.ef-hero { width: 100%; margin: 0; overflow: hidden; }
-.ef-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1243 / 879; object-fit: cover; object-position: top; }
-.ef-hero { position: relative; }
-.ef-hero::after { content: ''; position: absolute; bottom: 0; inset-inline: 0; height: 36px; background: linear-gradient(transparent, var(--wp--preset--color--custom-color-5)); pointer-events: none; }
-.ef-course-hero img { aspect-ratio: 1243 / 884; }
-.ef-section { width: min(100% - 80px, 946px); margin-inline: auto; }
-.ef-school { padding-top: 85px; }
-.ef-section-title { color: var(--wp--preset--color--custom-color-3); font-size: 36px; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: .09em; line-height: 1.25; margin: 0 0 50px; }
-.ef-school p { font-size: 30px; font-weight: 500; line-height: 1.25; text-align: justify; margin: 0 0 30px; }
-.ef-school p:last-child { margin-bottom: 0; }
-.ef-location { padding-top: 115px; padding-bottom: 120px; width: min(100% - 80px, 1007px); }
-.ef-location .ef-section-title { margin-bottom: 76px; }
-.ef-location-grid { display: grid; grid-template-columns: 420fr 560fr; gap: 0 27px; align-items: start; }
-.ef-location-grid > * { margin: 0; min-width: 0; }
-.ef-map { grid-area: 1 / 1; }
-.ef-building { grid-area: 1 / 2; }
-.ef-map img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.ef-building img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ef-address { grid-area: 2 / 1; font-family: sans-serif; font-size: 12px; line-height: 1.25; margin-top: 4px; }
-.ef-address br { display: none; }
-.ef-footer { padding: 12px 16px; background: var(--wp--preset--color--custom-color-1); font-size: 16px; line-height: 22px; }
-.ef-footer p { margin: 0; }
-.ef-page-content { padding-block: 85px; min-height: 55vh; }
-.ef-page-content p { line-height: 1.6; }
-.editor-styles-wrapper .ef-sidebar { min-height: auto; }
-@media (min-width: 1441px) { .ef-hero img { max-height: 879px; } }
-@media (min-width: 783px) { .ef-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) { display: block; } .ef-navigation .wp-block-navigation__responsive-container-open { display: none; } }
-@media (min-width: 783px) and (max-width: 1100px) { :root { --ef-sidebar-width: 170px; } .ef-school p { font-size: 23px; } .ef-section-title { font-size: 30px; } }
-@media (max-width: 782px) {
-    .ef-header { position: relative; inset: auto; width: 100%; overflow: visible; }
-    .ef-sidebar { min-height: 67px; padding: 11px 0 0 0; display: flex; align-items: center; justify-content: center; }
-    .ef-brand-desktop { display: none; }
-    .ef-brand-mobile { display: flex; align-items: center; gap: 16px; }
-    .ef-brand { margin: 0; }
-    .ef-navigation { position: absolute; left: 20px; top: 20px; margin: 0; }
-    .ef-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
-    .ef-navigation .wp-block-navigation__responsive-container-open { display: flex; }
-    .ef-navigation .is-menu-open { background: var(--wp--preset--color--custom-color-5); color: var(--wp--preset--color--custom-color-1); padding: 28px 20px; }
-    .ef-navigation .is-menu-open .wp-block-navigation__container { align-items: stretch; padding-top: 40px; gap: 16px; }
-    .ef-main { margin-left: 0; }
-    .ef-hero img { content: url('Images/piano-mobile.png'); aspect-ratio: 390 / 220; }
-    .ef-course-hero img { content: normal; aspect-ratio: 1243 / 995; }
-    .ef-hero::after { height: 16px; }
-    .ef-section { width: calc(100% - 38px); }
-    .ef-school { padding-top: 32px; }
-    .ef-section-title { font-size: 18px; line-height: 27px; margin-bottom: 21px; }
-    .ef-school p { font-size: 14px; line-height: 22.75px; margin-bottom: 18px; }
-    .ef-location { width: calc(100% - 76px); padding-top: 28px; padding-bottom: 33px; }
-    .ef-location .ef-section-title { margin-bottom: 19px; white-space: nowrap; }
-    .ef-location-grid { grid-template-columns: 1fr; gap: 12px; align-items: start; }
-    .ef-map { grid-area: 1 / 1; }
-    .ef-address { grid-area: 2 / 1; font-size: 12px; margin: 0; }
-    .ef-address br { display: block; }
-    .ef-building { grid-area: 3 / 1; }
-    .ef-footer { font-size: 16px; }
-    .ef-page-content { padding-block: 36px; }
+:root {
+    --ef-sidebar-width: 197px;
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--wp--preset--color--custom-color-2);
+    outline-offset: 4px;
+}
+
+.wp-site-blocks {
+    padding: 0;
+}
+
+.wp-site-blocks > *,
+.ef-layout > *,
+.ef-main > * {
+    margin-block: 0;
+}
+
+.ef-layout {
+    min-height: 100vh;
+}
+
+.ef-header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--ef-sidebar-width);
+    z-index: 20;
+    background: var(--wp--preset--color--custom-color-4);
+    overflow-y: auto;
+}
+
+.ef-sidebar {
+    padding-top: 44px;
+    min-height: 100%;
+}
+
+.ef-brand {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.ef-brand-desktop {
+    display: block;
+}
+
+.ef-brand-mobile {
+    display: none;
+}
+
+.ef-navigation {
+    margin-top: 47px;
+    color: var(--wp--preset--color--custom-color-1);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.ef-navigation .wp-block-navigation__container {
+    width: 100%;
+    gap: 30px;
+}
+
+.ef-navigation .wp-block-navigation-item {
+    width: 100%;
+}
+
+.ef-navigation .wp-block-navigation-item__content {
+    display: block;
+    width: 100%;
+    padding: 10px 8px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.ef-navigation .wp-block-navigation-item__content:hover,
+.ef-navigation .current-menu-item > a {
+    background: var(--wp--preset--color--custom-color-6);
+    color: var(--wp--preset--color--custom-color-3);
+}
+
+.ef-main {
+    margin-left: var(--ef-sidebar-width);
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.ef-hero {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.ef-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1243 / 879;
+    object-fit: cover;
+    object-position: top;
+}
+
+.ef-hero {
+    position: relative;
+}
+
+.ef-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    height: 36px;
+    background: linear-gradient(transparent, var(--wp--preset--color--custom-color-5));
+    pointer-events: none;
+}
+
+.ef-course-hero img {
+    aspect-ratio: 1243 / 884;
+}
+
+.ef-section {
+    width: min(100% - 80px, 946px);
+    margin-inline: auto;
+}
+
+.ef-school {
+    padding-top: 85px;
+}
+
+.ef-section-title {
+    color: var(--wp--preset--color--custom-color-3);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: .09em;
+    line-height: 1.25;
+    margin: 0 0 50px;
+}
+
+.ef-school p {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: justify;
+    margin: 0 0 30px;
+}
+
+.ef-school p:last-child {
+    margin-bottom: 0;
+}
+
+.ef-location {
+    padding-top: 115px;
+    padding-bottom: 120px;
+    width: min(100% - 80px, 1007px);
+}
+
+.ef-location .ef-section-title {
+    margin-bottom: 76px;
+}
+
+.ef-location-grid {
+    display: grid;
+    grid-template-columns: 420fr 560fr;
+    gap: 0 27px;
+    align-items: start;
+}
+
+.ef-location-grid > * {
+    margin: 0;
+    min-width: 0;
+}
+
+.ef-map {
+    grid-area: 1 / 1;
+}
+
+.ef-building {
+    grid-area: 1 / 2;
+}
+
+.ef-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.ef-building img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ef-address {
+    grid-area: 2 / 1;
+    font-family: sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
+    margin-top: 4px;
+}
+
+.ef-address br {
+    display: none;
+}
+
+.ef-footer {
+    padding: 12px 16px;
+    background: var(--wp--preset--color--custom-color-1);
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.ef-footer p {
+    margin: 0;
+}
+
+.ef-page-content {
+    padding-block: 85px;
+    min-height: 55vh;
+}
+
+.ef-page-content p {
+    line-height: 1.6;
+}
+
+.editor-styles-wrapper .ef-sidebar {
+    min-height: auto;
+}
+
+@media (min-width: 1441px) {
+    .ef-hero img {
+        max-height: 879px;
+    }
+
+}
+
+@media (min-width: 783px) {
+    .ef-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) {
+        display: block;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container-open {
+        display: none;
+    }
+
+}
+
+@media (min-width: 783px) and (max-width: 1100px) {
+    :root {
+        --ef-sidebar-width: 170px;
+    }
+
+    .ef-school p {
+        font-size: 23px;
+    }
+
+    .ef-section-title {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 782px) {
+    .ef-header {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .ef-sidebar {
+        min-height: 67px;
+        padding: 11px 0 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ef-brand-desktop {
+        display: none;
+    }
+
+    .ef-brand-mobile {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .ef-brand {
+        margin: 0;
+    }
+
+    .ef-navigation {
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        margin: 0;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) {
+        display: none;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container-open {
+        display: flex;
+    }
+
+    .ef-navigation .is-menu-open {
+        background: var(--wp--preset--color--custom-color-5);
+        color: var(--wp--preset--color--custom-color-1);
+        padding: 28px 20px;
+    }
+
+    .ef-navigation .is-menu-open .wp-block-navigation__container {
+        align-items: stretch;
+        padding-top: 40px;
+        gap: 16px;
+    }
+
+    .ef-main {
+        margin-left: 0;
+    }
+
+    .ef-hero img {
+        content: url('Images/piano-mobile.png');
+        aspect-ratio: 390 / 220;
+    }
+
+    .ef-course-hero img {
+        content: normal;
+        aspect-ratio: 1243 / 995;
+    }
+
+    .ef-hero::after {
+        height: 16px;
+    }
+
+    .ef-section {
+        width: calc(100% - 38px);
+    }
+
+    .ef-school {
+        padding-top: 32px;
+    }
+
+    .ef-section-title {
+        font-size: 18px;
+        line-height: 27px;
+        margin-bottom: 21px;
+    }
+
+    .ef-school p {
+        font-size: 14px;
+        line-height: 22.75px;
+        margin-bottom: 18px;
+    }
+
+    .ef-location {
+        width: calc(100% - 76px);
+        padding-top: 28px;
+        padding-bottom: 33px;
+    }
+
+    .ef-location .ef-section-title {
+        margin-bottom: 19px;
+        white-space: nowrap;
+    }
+
+    .ef-location-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    .ef-map {
+        grid-area: 1 / 1;
+    }
+
+    .ef-address {
+        grid-area: 2 / 1;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .ef-address br {
+        display: block;
+    }
+
+    .ef-building {
+        grid-area: 3 / 1;
+    }
+
+    .ef-footer {
+        font-size: 16px;
+    }
+
+    .ef-page-content {
+        padding-block: 36px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+}
 
 /* Compact navigation matches the open mobile prototype. */
-.ef-navigation .ef-current > a { background: var(--wp--preset--color--custom-color-6); color: var(--wp--preset--color--custom-color-3); }
-@media (max-width: 782px) {
-    .ef-header { position: sticky; top: 0; }
-    .ef-sidebar { flex-wrap: wrap; }
-    .ef-navigation { position: static; width: 100%; font-size: 20px; }
-    .ef-navigation .wp-block-navigation__responsive-container-open { position: absolute; top: 21px; left: 26px; }
-    .ef-navigation .wp-block-navigation__responsive-container.is-menu-open { position: static; min-height: 0; overflow: visible; padding: 0; margin-top: 20px; }
-    .ef-navigation .wp-block-navigation__responsive-close { max-width: none; width: 100%; }
-    .ef-navigation .wp-block-navigation__responsive-dialog { position: static; margin: 0; }
-    .ef-navigation .wp-block-navigation__responsive-container-close { position: absolute; left: 26px; right: auto; top: 21px; }
-    .ef-navigation .is-menu-open .wp-block-navigation__responsive-container-content { padding: 0; }
-    .ef-navigation .is-menu-open .wp-block-navigation__container { flex-flow: row wrap; justify-content: center; align-items: center; gap: 10px; padding: 0; }
-    .ef-navigation .is-menu-open .wp-block-navigation-item { width: auto; }
-    .ef-navigation .is-menu-open .wp-block-navigation-item__content { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
-    .ef-navigation .is-menu-open .ef-current > a { background: transparent; }
-    html:has(.ef-navigation .is-menu-open) { overflow: auto; }
-    .ef-hero::after { display: none; }
+.ef-navigation .ef-current > a {
+    background: var(--wp--preset--color--custom-color-6);
+    color: var(--wp--preset--color--custom-color-3);
 }
 
 @media (max-width: 782px) {
-    .ef-sidebar nav.ef-navigation:has(.is-menu-open) > .wp-block-navigation__responsive-container-open { display: none; }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open { width: 100%; align-self: stretch; min-height: 110px; display: flex; flex-direction: column; background: var(--wp--preset--color--custom-color-5); color: var(--wp--preset--color--custom-color-1); }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { padding: 0; flex: 1; justify-content: center; align-items: stretch; width: 100%; }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content > ul.wp-block-navigation__container { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; width: 100%; font-size: 20px; position: static; margin: 0; }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item { width: auto; }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { position: fixed; top: 21px; left: 26px; }
+    .ef-header {
+        position: sticky;
+        top: 0;
+    }
+
+    .ef-sidebar {
+        flex-wrap: wrap;
+    }
+
+    .ef-navigation {
+        position: static;
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container-open {
+        position: absolute;
+        top: 21px;
+        left: 26px;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container.is-menu-open {
+        position: static;
+        min-height: 0;
+        overflow: visible;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-close {
+        max-width: none;
+        width: 100%;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-dialog {
+        position: static;
+        margin: 0;
+    }
+
+    .ef-navigation .wp-block-navigation__responsive-container-close {
+        position: absolute;
+        left: 26px;
+        right: auto;
+        top: 21px;
+    }
+
+    .ef-navigation .is-menu-open .wp-block-navigation__responsive-container-content {
+        padding: 0;
+    }
+
+    .ef-navigation .is-menu-open .wp-block-navigation__container {
+        flex-flow: row wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+    }
+
+    .ef-navigation .is-menu-open .wp-block-navigation-item {
+        width: auto;
+    }
+
+    .ef-navigation .is-menu-open .wp-block-navigation-item__content {
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .ef-navigation .is-menu-open .ef-current > a {
+        background: transparent;
+    }
+
+    html:has(.ef-navigation .is-menu-open) {
+        overflow: auto;
+    }
+
+    .ef-hero::after {
+        display: none;
+    }
+
 }
 
 @media (max-width: 782px) {
-    .ef-sidebar:has(.is-menu-open) { padding-inline: 0; }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open { transform: none; }
+    .ef-sidebar nav.ef-navigation:has(.is-menu-open) >
+        .wp-block-navigation__responsive-container-open {
+        display: none;
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open {
+        width: 100%;
+        align-self: stretch;
+        min-height: 110px;
+        display: flex;
+        flex-direction: column;
+        background: var(--wp--preset--color--custom-color-5);
+        color: var(--wp--preset--color--custom-color-1);
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-content {
+        padding: 0;
+        flex: 1;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-content > ul.wp-block-navigation__container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px 10px;
+        width: 100%;
+        font-size: 20px;
+        position: static;
+        margin: 0;
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-content .wp-block-navigation-item {
+        width: auto;
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-close {
+        position: fixed;
+        top: 21px;
+        left: 26px;
+    }
+
 }
-@media (max-width: 782px) { .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open { animation: none; transform: none; } }
+
+@media (max-width: 782px) {
+    .ef-sidebar:has(.is-menu-open) {
+        padding-inline: 0;
+    }
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open {
+        transform: none;
+    }
+
+}
+
+@media (max-width: 782px) {
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open {
+        animation: none;
+        transform: none;
+    }
+
+}
 
 /* The image belongs to the viewport; its label belongs to the scrolling frame. */
-.ef-hero-frame { position: relative; height: min(879px, 86svh); margin: 0; }
-.ef-hero-frame > .ef-fixed-hero { position: static; width: 100%; height: 0; overflow: visible; margin: 0; }
-.ef-hero-frame > .ef-fixed-hero::after { display: none; }
-.ef-hero-frame > .ef-fixed-hero > img { position: fixed; top: 0; left: var(--ef-sidebar-width); z-index: 0; width: calc(100% - var(--ef-sidebar-width)); height: 100svh; max-height: none; aspect-ratio: auto; object-fit: cover; object-position: center; }
-.ef-hero-frame > .ef-hero-label { position: absolute; z-index: 1; left: 32px; right: auto; bottom: 24px; margin: 0; font-size: 20px; line-height: 1.4; color: #fff; text-shadow: 0 1px 5px #000; }
-.ef-content-surface { position: relative; z-index: 2; background: var(--wp--preset--color--custom-color-5); margin: 0; padding: 0; }
-.ef-content-surface::before { content: ''; position: absolute; top: -32px; left: 0; right: 0; height: 32px; background: linear-gradient(transparent, var(--wp--preset--color--custom-color-5)); pointer-events: none; }
-.ef-content-surface > * { margin-block: 0; }
-.ef-starter-section { padding-top: 90px; }
-.ef-starter-section .ef-section-title { margin-bottom: 0; }
-#accueil, #notre-ecole, #evenements, #cours, #nous-trouver { scroll-margin-top: 24px; }
-.editor-styles-wrapper .ef-hero-frame > .ef-fixed-hero { height: 100%; }
-.editor-styles-wrapper .ef-hero-frame > .ef-fixed-hero > img { position: absolute; left: 0; width: 100%; height: 100%; }
-@media (max-width: 782px) {
-    .ef-hero-frame { height: calc(100vw * 220 / 390); margin-top: 67px; overflow: hidden;}
-    .ef-hero-frame > .ef-fixed-hero > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover;}
-    .ef-hero-frame > .ef-hero-label { left: 18px; right: auto; bottom: 12px; font-size: 14px; }
-    .ef-content-surface::before { display: none; }
-    .ef-starter-section { padding-top: 36px; }
-    #accueil, #notre-ecole, #evenements, #cours, #nous-trouver { scroll-margin-top: 165px; }
+.ef-hero-frame {
+    position: relative;
+    height: min(879px, 86svh);
+    margin: 0;
 }
+
+.ef-hero-frame > .ef-fixed-hero {
+    position: static;
+    width: 100%;
+    height: 0;
+    overflow: visible;
+    margin: 0;
+}
+
+.ef-hero-frame > .ef-fixed-hero::after {
+    display: none;
+}
+
+.ef-hero-frame > .ef-fixed-hero > img {
+    position: fixed;
+    top: 0;
+    left: var(--ef-sidebar-width);
+    z-index: 0;
+    width: calc(100% - var(--ef-sidebar-width));
+    height: 100svh;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ef-hero-frame > .ef-hero-label {
+    position: absolute;
+    z-index: 1;
+    left: 32px;
+    right: auto;
+    bottom: 24px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #fff;
+    text-shadow: 0 1px 5px #000;
+}
+
+.ef-content-surface {
+    position: relative;
+    z-index: 2;
+    background: var(--wp--preset--color--custom-color-5);
+    margin: 0;
+    padding: 0;
+}
+
+.ef-content-surface::before {
+    content: '';
+    position: absolute;
+    top: -32px;
+    left: 0;
+    right: 0;
+    height: 32px;
+    background: linear-gradient(transparent, var(--wp--preset--color--custom-color-5));
+    pointer-events: none;
+}
+
+.ef-content-surface > * {
+    margin-block: 0;
+}
+
+.ef-starter-section {
+    padding-top: 90px;
+}
+
+.ef-starter-section .ef-section-title {
+    margin-bottom: 0;
+}
+
+#accueil,
+#notre-ecole,
+#evenements,
+#cours,
+#nous-trouver {
+    scroll-margin-top: 24px;
+}
+
+.editor-styles-wrapper .ef-hero-frame > .ef-fixed-hero {
+    height: 100%;
+}
+
+.editor-styles-wrapper .ef-hero-frame > .ef-fixed-hero > img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 782px) {
+    .ef-hero-frame {
+        height: calc(100vw * 220 / 390);
+        margin-top: 67px;
+        overflow: hidden;
+    }
+
+    .ef-hero-frame > .ef-fixed-hero > img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ef-hero-frame > .ef-hero-label {
+        left: 18px;
+        right: auto;
+        bottom: 12px;
+        font-size: 14px;
+    }
+
+    .ef-content-surface::before {
+        display: none;
+    }
+
+    .ef-starter-section {
+        padding-top: 36px;
+    }
+
+    #accueil,
+    #notre-ecole,
+    #evenements,
+    #cours,
+    #nous-trouver {
+        scroll-margin-top: 165px;
+    }
+
+}
+
 /* Keep the incoming flex layout compatible with the fixed shared sidebar. */
-.ef-layout.is-layout-flex > .ef-main { margin-left: var(--ef-sidebar-width); width: calc(100% - var(--ef-sidebar-width)); flex: 1 1 0%; align-self: stretch; }
-@media (max-width: 782px) {
-    .ef-layout.is-layout-flex { flex-direction: column; align-items: stretch; }
-    .ef-layout.is-layout-flex > .ef-main { margin-left: 0; width: 100%; flex: 1 0 auto; }
+.ef-layout.is-layout-flex > .ef-main {
+    margin-left: var(--ef-sidebar-width);
+    width: calc(100% - var(--ef-sidebar-width));
+    flex: 1 1 0%;
+    align-self: stretch;
 }
+
+@media (max-width: 782px) {
+    .ef-layout.is-layout-flex {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ef-layout.is-layout-flex > .ef-main {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 0 auto;
+    }
+
+}
+
 /*Code ci-dessous à été fait par Claude.ai*/
 @media (max-width: 782px) {
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-close {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -164,11 +768,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wp--preset--col
         color: var(--wp--preset--color--custom-color-1);
         background: transparent;
     }
-    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close svg {
+
+    .ef-sidebar nav.ef-navigation .wp-block-navigation__responsive-container.is-menu-open
+        .wp-block-navigation__responsive-container-close svg {
         width: 24px;
         height: 24px;
         fill: currentColor;
     }
+
 }
 
 /*Fait par Kelyan: change le style du label du hero */
@@ -177,4 +784,624 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wp--preset--col
     line-height: 1.2;
     text-align: center;
     padding: 0 10px;
+}
+
+/* Page Cours */
+.efc-navigation-posts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,165px));
+    justify-content: center;
+    gap: 16px 14px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.efc-navigation-posts > li {
+    margin: 0;
+    min-width: 0;
+}
+
+.efc-navigation-posts > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 165px;
+    justify-self: center;
+}
+
+.efc-course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 210px;
+    padding: 10px 8px 16px;
+    border-radius: 36px;
+    background: #668586;
+    color: #dfd7cc;
+    text-decoration: none;
+    text-align: center;
+    transition: background .15s ease;
+}
+
+.efc-course-card:hover,
+.efc-course-card:focus-visible {
+    background: #749596;
+    color: #dfd7cc;
+}
+
+.efc-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 126px;
+    max-width: 100%;
+    mix-blend-mode: lighten;
+}
+
+.efc-card-icon img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 126px;
+    object-fit: contain;
+}
+
+.efc-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.efc-card-label a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.efc-card-label a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 36px;
+}
+
+.efc-card-icon > :not(.wp-block-image),
+.efc-card-icon p {
+    display: none;
+}
+
+.editor-styles-wrapper .efc-course-icon {
+    max-width: 180px;
+    padding: 12px;
+    background: #668586;
+}
+
+.efc-single {
+    width: min(850px, calc(100% - 48px));
+    margin-inline: auto;
+    padding-block: 60px;
+}
+
+.efc-single > * + * {
+    margin-top: 28px !important;
+}
+
+.efc-single h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    color: #dfd7cc;
+}
+
+.efc-single .wp-block-post-featured-image {
+    border: 7px solid #749596;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.efc-single .wp-block-post-featured-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.efc-single .wp-block-post-content {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.efc-single .wp-block-post-content p + p {
+    margin-top: 18px;
+}
+
+@media (max-width:782px) {
+    .efc-card-label {
+        font-size: 21px;
+    }
+
+    .efc-navigation-posts > li:last-child:nth-child(odd) {
+        width: min(165px,100%);
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .efc-course-card {
+        transition: none;
+    }
+
+}
+
+body.efc-course-page .ef-main {
+    background: #4e6b70;
+}
+
+body.efc-course-page .ef-main > .wp-block-post-content {
+    margin: 0;
+}
+
+.efc-page {
+    color: #dfd7cc;
+    font-family: var(--wp--preset--font-family--instrument-sans, sans-serif);
+}
+
+.efc-page *,
+.efc-page *::before,
+.efc-page *::after {
+    box-sizing: border-box;
+}
+
+.efc-page > *,
+.efc-page .wp-block-group > *,
+.efc-page figure,
+.efc-page p {
+    margin-block: 0;
+}
+
+.efc-page a:focus-visible {
+    outline: 3px solid #dfd7cc;
+    outline-offset: 5px;
+}
+
+.efc-hero {
+    position: relative;
+    height: min(900px, calc((100vw - 197px) * .724));
+    isolation: isolate;
+}
+
+.efc-hero-photo {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.efc-hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.efc-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 70px;
+    background: linear-gradient(transparent, #4e6b70);
+    pointer-events: none;
+}
+
+.efc-page .efc-hero h1 {
+    position: absolute;
+    left: 72px;
+    bottom: 55px;
+    margin: 0;
+    color: white;
+    font-size: 48px;
+    line-height: 1.15;
+    font-weight: 700;
+    text-shadow: 0 2px 16px #0008;
+}
+
+.efc-overview {
+    display: grid;
+    grid-template-columns: 430fr 590fr;
+    gap: 70px;
+    max-width: 1144px;
+    padding: 120px 0 110px;
+    margin-inline: auto;
+    width: calc(100% - 96px);
+}
+
+.efc-page .efc-overview h2 {
+    font-size: 36px;
+    line-height: 1.22;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    margin: 0 0 48px;
+    color: #dfd7cc;
+}
+
+.efc-benefits {
+    border-left: 7px solid #668586;
+    border-radius: 4px;
+    position: relative;
+    padding: 48px 0 190px 108px;
+    margin-top: -48px !important;
+    min-height: 751px;
+}
+
+.efc-page .efc-benefits h2 {
+    white-space: nowrap;
+    margin-left: -16px;
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+.efc-benefit {
+    position: relative;
+    width: 240px;
+    min-height: 60px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.25;
+    margin-bottom: 34px !important;
+}
+
+.efc-benefit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: calc(100% + 14px);
+    width: 98px;
+    height: 60px;
+    background: #668586;
+    border-radius: 0 22px 22px 0;
+}
+
+.efc-benefit:nth-of-type(2) {
+    margin-left: 50px;
+}
+
+.efc-benefit:nth-of-type(2)::before {
+    width: 148px;
+}
+
+.efc-benefit:nth-of-type(3) {
+    margin-left: 110px;
+}
+
+.efc-benefit:nth-of-type(3)::before {
+    width: 208px;
+}
+
+.efc-benefit:nth-of-type(4) {
+    margin-left: 160px;
+    width: 281px;
+}
+
+.efc-benefit:nth-of-type(4)::before {
+    width: 258px;
+    height: 328px;
+    border-radius: 0 22px 0 0;
+    clip-path: polygon(0 0,100% 0,100% 18%,0 100%);
+}
+
+.efc-course-query {
+    width: calc(100% - 96px);
+    max-width: 1144px;
+    margin-inline: auto;
+}
+
+.efc-course-posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.efc-course-posts > li {
+    margin: 0;
+    scroll-margin-top: 32px;
+}
+
+.efc-course-row {
+    display: grid;
+    grid-template-columns: 430px minmax(0,1fr);
+    align-items: center;
+    gap: 66px;
+    min-height: 294px;
+}
+
+.efc-course-row > .wp-block-post-featured-image {
+    width: 100%;
+    margin: 0;
+    border: 7px solid #749596;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 287px;
+}
+
+.efc-course-row > .wp-block-post-featured-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.efc-page .efc-course-copy h2 {
+    color: #dfd7cc;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.efc-course-copy .wp-block-post-content {
+    font-size: 20px;
+    line-height: 1.2;
+    color: #dfd7cc;
+}
+
+.efc-course-copy p + p {
+    margin-top: 12px;
+}
+
+.efc-course-copy a {
+    color: #dfd7cc;
+    text-underline-offset: 4px;
+}
+
+.efc-course-posts > li:nth-child(even) .efc-course-row {
+    grid-template-columns: minmax(0,1fr) 430px;
+}
+
+.efc-course-posts > li:nth-child(even) .wp-block-post-featured-image {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.efc-course-posts > li:nth-child(even) .efc-course-copy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.efc-contact {
+    display: grid;
+    grid-template-columns: 190px minmax(0,1fr) auto;
+    gap: 30px;
+    align-items: center;
+    background: #668586;
+    border-radius: 36px;
+    padding: 18px 38px;
+    margin: 76px auto !important;
+    width: calc(100% - 48px);
+    max-width: 1164px;
+    min-height: 216px;
+    color: #fff;
+}
+
+.efc-contact .wp-block-image img {
+    width: 190px;
+    height: 190px;
+    display: block;
+    object-fit: contain;
+}
+
+.efc-contact p {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.efc-contact .wp-block-button__link {
+    color: #1e1e1e;
+    background: #dfd7cc;
+    border-radius: 50px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 12px 18px;
+    white-space: nowrap;
+}
+
+.efc-contact .wp-block-button__link:hover {
+    background: #fff;
+}
+
+body.efc-course-page .ef-footer {
+    text-align: center;
+}
+
+@media (min-width:783px) and (max-width:1200px) {
+    .efc-overview {
+        grid-template-columns: 360px minmax(0,1fr);
+        gap: 30px;
+        width: calc(100% - 48px);
+        padding-top: 80px;
+    }
+
+    .efc-benefits {
+        padding-left: 28px;
+        padding-bottom: 0;
+        min-height: auto;
+    }
+
+    .efc-page .efc-overview h2 {
+        font-size: 28px;
+        white-space: normal;
+        margin-left: 0;
+    }
+
+    .efc-benefit,
+    .efc-benefit:nth-of-type(n) {
+        margin-left: 0;
+        width: auto;
+    }
+
+    .efc-benefit::before {
+        display: none;
+    }
+
+    .efc-course-query {
+        width: calc(100% - 48px);
+    }
+
+    .efc-course-row,
+    .efc-course-posts > li:nth-child(even) .efc-course-row {
+        grid-template-columns: 40% minmax(0,1fr);
+        gap: 32px;
+    }
+
+    .efc-course-posts > li:nth-child(even) .efc-course-row {
+        grid-template-columns: minmax(0,1fr) 40%;
+    }
+
+    .efc-contact {
+        grid-template-columns: 110px 1fr;
+    }
+
+    .efc-contact .wp-block-image img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .efc-contact .wp-block-buttons {
+        grid-column: 2;
+    }
+
+    .efc-contact .wp-block-button__link {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width:782px) {
+    .efc-hero {
+        height: clamp(280px,75vw,520px);
+    }
+
+    .efc-page .efc-hero h1 {
+        left: 24px;
+        bottom: 30px;
+        font-size: 36px;
+    }
+
+    .efc-overview {
+        display: flex;
+        flex-direction: column;
+        gap: 52px;
+        width: calc(100% - 40px);
+        padding: 44px 0 52px;
+    }
+
+    .efc-page .efc-overview h2 {
+        font-size: 28px;
+        margin: 0 0 28px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .efc-benefits {
+        border: 0;
+        padding: 0;
+        min-height: 0;
+        margin-top: 0 !important;
+    }
+
+    .efc-benefit,
+    .efc-benefit:nth-of-type(n) {
+        width: auto;
+        min-height: auto;
+        margin: 0 0 24px !important;
+        padding: 0 0 0 18px;
+        border-left: 4px solid #749596;
+    }
+
+    .efc-benefit:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .efc-benefit::before {
+        display: none;
+    }
+
+    .efc-course-query {
+        width: calc(100% - 40px);
+    }
+
+    .efc-course-posts {
+        gap: 44px;
+    }
+
+    .efc-course-posts > li {
+        scroll-margin-top: 190px;
+    }
+
+    .efc-course-row,
+    .efc-course-posts > li:nth-child(even) .efc-course-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        min-height: 0;
+    }
+
+    .efc-course-row > .wp-block-post-featured-image {
+        height: auto;
+        aspect-ratio: 430/287;
+        border-width: 5px;
+        border-radius: 15px;
+    }
+
+    .efc-course-copy .wp-block-post-content {
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .efc-page .efc-course-copy h2 {
+        font-size: 21px;
+    }
+
+    .efc-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 26px 22px;
+        margin-block: 48px !important;
+        width: calc(100% - 40px);
+        border-radius: 26px;
+    }
+
+    .efc-contact .wp-block-image img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .efc-contact p {
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    .efc-contact .wp-block-button__link {
+        font-size: 24px;
+        white-space: normal;
+    }
+
+    .efc-contact .wp-block-buttons {
+        justify-content: center;
+    }
+
 }

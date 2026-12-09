@@ -35,6 +35,11 @@ function ecolefortin_pattern_category() {
 }
 add_action( 'init', 'ecolefortin_pattern_category' );
 
+function create_block_mon_bloc_block_init() {
+    wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+}
+add_action( 'init', 'create_block_mon_bloc_block_init' );
+
 /** Highlight the current page for portable custom navigation links. */
 function ecolefortin_current_navigation_link( $content, $block ) {
     if ( is_admin() || empty( $block['attrs']['url'] ) ) {

@@ -970,47 +970,6 @@ body.efc-course-page .ef-main > .wp-block-post-content {
     outline-offset: 5px;
 }
 
-.efc-hero {
-    position: relative;
-    height: min(900px, calc((100vw - 197px) * .724));
-    isolation: isolate;
-}
-
-.efc-hero-photo {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-}
-
-.efc-hero-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.efc-hero::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 70px;
-    background: linear-gradient(transparent, #4e6b70);
-    pointer-events: none;
-}
-
-.efc-page .efc-hero h1 {
-    position: absolute;
-    left: 72px;
-    bottom: 55px;
-    margin: 0;
-    color: white;
-    font-size: 48px;
-    line-height: 1.15;
-    font-weight: 700;
-    text-shadow: 0 2px 16px #0008;
-}
-
 .efc-overview {
     display: grid;
     grid-template-columns: 430fr 590fr;
@@ -1288,16 +1247,6 @@ body.efc-course-page .ef-footer {
 }
 
 @media (max-width:782px) {
-    .efc-hero {
-        height: clamp(280px,75vw,520px);
-    }
-
-    .efc-page .efc-hero h1 {
-        left: 24px;
-        bottom: 30px;
-        font-size: 36px;
-    }
-
     .efc-overview {
         display: flex;
         flex-direction: column;
@@ -1404,4 +1353,289 @@ body.efc-course-page .ef-footer {
         justify-content: center;
     }
 
+}
+
+.efc-template-hero > .ef-hero-label {
+    left: 72px;
+    bottom: 55px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+@media (max-width: 782px) {
+    .efc-template-hero {
+        height: clamp(280px, 75vw, 520px);
+        margin-top: 0;
+    }
+
+    .efc-template-hero > .ef-hero-label {
+        left: 24px;
+        bottom: 30px;
+        font-size: 36px;
+    }
+}
+
+/* Page Contact */
+
+.ef-contact-hero > .ef-fixed-hero > img {
+    content: normal;
+}
+
+.ef-contact-hero {
+    height: min(900px, calc((100vw - var(--ef-sidebar-width)) * .724));
+}
+
+.ef-contact-hero > .ef-hero-label {
+    left: 48px;
+    bottom: 40px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.ef-contact-page {
+    width: min(982px, calc(100% - 80px));
+    margin-inline: auto;
+    padding: 42px 0 78px;
+    color: #dfd7cc;
+}
+
+.ef-contact-page > * {
+    margin-block: 0;
+}
+
+.ef-contact-title {
+    margin: 0 0 34px;
+    color: #dfd7cc;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.ef-contact-form {
+    position: relative;
+    margin: 0;
+    scroll-margin-top: 30px;
+}
+
+.ef-contact-form textarea,
+.ef-contact-form input[type="email"] {
+    display: block;
+    width: 100%;
+    border: 7px solid #749596;
+    border-radius: 4px;
+    padding: 16px 18px;
+    background: #668586;
+    color: #dfd7cc;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.ef-contact-form textarea {
+    min-height: 231px;
+    resize: vertical;
+}
+
+.ef-contact-form textarea::placeholder,
+.ef-contact-form input::placeholder {
+    color: #dfd7cc;
+    opacity: 1;
+}
+
+.ef-contact-form textarea:focus-visible,
+.ef-contact-form input:focus-visible,
+.ef-contact-form button:focus-visible {
+    outline: 3px solid #dfd7cc;
+    outline-offset: 4px;
+}
+
+.ef-contact-actions {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 24px;
+}
+
+.ef-contact-reply {
+    width: min(100%, 550px);
+}
+
+.ef-contact-reply label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+.ef-contact-form input[type="email"] {
+    min-height: 48px;
+    border-width: 2px;
+    padding: 10px 14px;
+}
+
+.ef-contact-form button {
+    flex: 0 0 228px;
+    min-height: 72px;
+    border: 0;
+    border-radius: 18px;
+    padding: 8px 20px;
+    background: #668586;
+    color: #dfd7cc;
+    cursor: pointer;
+    font: inherit;
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.ef-contact-form button:hover {
+    background: #749596;
+}
+
+.ef-contact-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.ef-contact-status {
+    margin: 0 0 24px;
+    border-left: 4px solid #dfd7cc;
+    padding: 12px 16px;
+    background: #668586;
+    color: #fff;
+}
+
+.ef-contact-status.is-error {
+    border-color: #ffcfb8;
+}
+
+.ef-contact-public-email {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.ef-contact-public-email strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ef-contact-public-email a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.ef-contact-call-title {
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.ef-contact-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    width: min(456px, 100%);
+    min-height: 54px;
+    margin-inline: auto;
+    border-radius: 16px;
+    padding: 4px 20px;
+    background: #668586;
+}
+
+.ef-contact-phone > * {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ef-contact-phone img {
+    display: block;
+    width: 46px;
+    height: 46px;
+}
+
+.ef-contact-phone a {
+    color: #dfd7cc;
+    font-size: 40px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+body.page-id-18 .ef-footer {
+    text-align: center;
+}
+
+@media (max-width: 782px) {
+    .ef-contact-hero {
+        height: clamp(280px, 75vw, 520px);
+        margin-top: 0;
+    }
+
+    .ef-contact-hero > .ef-hero-label {
+        left: 24px;
+        bottom: 30px;
+        font-size: 36px;
+    }
+
+    .ef-contact-page {
+        width: calc(100% - 40px);
+        padding: 38px 0 48px;
+    }
+
+    .ef-contact-title {
+        font-size: 28px;
+    }
+
+    .ef-contact-form {
+        scroll-margin-top: 190px;
+    }
+
+    .ef-contact-form textarea {
+        min-height: 220px;
+        border-width: 4px;
+        padding: 14px;
+    }
+
+    .ef-contact-actions {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .ef-contact-reply {
+        width: 100%;
+    }
+
+    .ef-contact-form button {
+        flex-basis: auto;
+        min-height: 56px;
+        margin-left: auto;
+        padding-inline: 32px;
+        font-size: 28px;
+    }
+
+    .ef-contact-public-email {
+        font-size: 16px;
+    }
+
+    .ef-contact-phone {
+        gap: 22px;
+        padding-inline: 14px;
+    }
+
+    .ef-contact-phone img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ef-contact-phone a {
+        font-size: clamp(25px, 7vw, 34px);
+    }
 }

@@ -1,0 +1,130 @@
+/*--------------------------------------------------fait avec claude.ai------------------------------------------------*/
+@import "https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css";
+
+.wp-block-create-block-swiper-bloc {
+	position: relative;
+	padding: 0 90px; /* place pour les flèches */
+	max-width: 900px;
+	margin: 0 auto;
+
+	.swiper {
+		width: 100%;
+		height: auto;
+	}
+
+	/* La carte = une diapo */
+	.swiper-slide {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: 2.5rem;
+		padding: 3rem;
+		background: rgba(255, 255, 255, 0.12); /* à ajuster */
+		border: 3px solid rgba(255, 255, 255, 0.2);
+		border-radius: 40px;
+		color: #e6ded3; /* à ajuster */
+		height: auto;
+
+		> * {
+			margin: 0;
+		}
+
+		/* Photo */
+		figure,
+		.wp-block-image {
+			flex: 0 0 220px;
+			img {
+				width: 100%;
+				height: auto;
+				border-radius: 24px;
+				display: block;
+			}
+		}
+
+		/* Bloc texte (nom + description) */
+		> :not(figure):not(.wp-block-image) {
+			flex: 1;
+		}
+		h1, h2, h3, h4 {
+			margin: 0 0 1rem;
+		}
+		p {
+			margin: 0;
+			font-size: 1.25rem;
+			line-height: 1.5;
+		}
+	}
+
+	/* Flèches < > */
+	.swiper-button-prev::after,
+	.swiper-button-next::after {
+		font-family: inherit;
+		font-size: 4rem;
+		font-weight: 300;
+	}
+	.swiper-button-prev::after { content: "<"; }
+	.swiper-button-next::after { content: ">"; }
+	.swiper-button-prev,
+	.swiper-button-next {
+		color: #e6ded3; /* à ajuster */
+	}
+	.swiper-button-prev { left: 10px; }
+	.swiper-button-next { right: 10px; }
+
+	.swiper-slide > :not(figure):not(.wp-block-image) > :first-child {
+		font-weight: 700;
+	}
+
+	.swiper-navigation-icon {
+		display: none;
+	}
+
+	.swiper-pagination,
+	.swiper-scrollbar {
+		display: none;
+	}
+
+	@media (max-width: 782px) {
+	padding: 0 44px; /* moins de place pour les flèches */
+
+		.swiper-slide {
+			flex-direction: column;
+			align-items: center;
+			gap: 1.25rem;
+			padding: 1.5rem;
+			border-radius: 28px;
+			text-align: center;
+
+			h1, h2, h3, h4, h5, h6, p {
+				text-align: center !important;
+				width: 100%;
+				margin-inline: 0;
+				padding-inline: 0;
+			}
+
+			figure,
+			.wp-block-image {
+				flex: 0 0 auto;
+				width: 60%;
+				max-width: 220px;
+			}
+
+			> :not(figure):not(.wp-block-image) {
+				flex: 0 0 auto;
+				width: 100%;
+			}
+
+			p {
+				font-size: 1.05rem;
+				text-align: center;
+			}
+		}
+
+		.swiper-button-prev::after,
+		.swiper-button-next::after {
+			font-size: 2.5rem;
+		}
+		.swiper-button-prev { left: 4px; }
+		.swiper-button-next { right: 4px; }
+	}
+}

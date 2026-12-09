@@ -268,3 +268,271 @@ add_filter(
     10,
     3
 );
+
+/* Formulaire Contact */
+
+function ecolefortin_contact_recipient() {
+    return get_option(
+        'ecolefortin_contact_recipient',
+        get_option( 'admin_email' )
+    );
+}
+
+function ecolefortin_sanitize_contact_recipient( $email ) {
+    if ( is_string( $email ) && is_email( trim( $email ) ) ) {
+        return sanitize_email( $email );
+    }
+
+    add_settings_error(
+        'ecolefortin_contact_recipient',
+        'invalid_email',
+        'Saisissez une adresse courriel valide pour le formulaire Contact.'
+    );
+
+    return ecolefortin_contact_recipient();
+}
+
+function ecolefortin_contact_recipient_field() {
+    printf(
+        '<input type="email" id="ecolefortin_contact_recipient" '
+        . 'name="ecolefortin_contact_recipient" value="%s" '
+        . 'class="regular-text" required />',
+        esc_attr( ecolefortin_contact_recipient() )
+    );
+    echo '<p class="description">'
+        . 'Les messages envoyés depuis la page Contact arrivent à cette adresse.'
+        . '</p>';
+}
+
+function ecolefortin_register_contact_settings() {
+    register_setting(
+        'general',
+        'ecolefortin_contact_recipient',
+        array(
+            'type'              => 'string',
+            'sanitize_callback' => 'ecolefortin_sanitize_contact_recipient',
+        )
+    );
+    add_settings_field(
+        'ecolefortin_contact_recipient',
+        'Destinataire du formulaire Contact',
+        'ecolefortin_contact_recipient_field',
+        'general',
+        'default',
+        array( 'label_for' => 'ecolefortin_contact_recipient' )
+    );
+}
+add_action( 'admin_init', 'ecolefortin_register_contact_settings' );
+
+function ecolefortin_contact_input( $key ) {
+    $value = $_POST[ $key ] ?? '';
+
+    return is_string( $value ) ? wp_unslash( $value ) : '';
+}
+
+function ecolefortin_contact_error( $message, $values, $status = 400 ) {
+    $GLOBALS['ecolefortin_contact_state'] = array(
+        'message' => $message,
+        'email'   => $values['email'],
+        'text'    => $values['text'],
+    );
+    status_header( $status );
+}
+
+function ecolefortin_submit_contact() {
+    if (
+        ! is_page( 'contact' )
+        || ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST'
+        || ecolefortin_contact_input( 'ef_contact_action' ) !== 'send'
+    ) {
+        return;
+    }
+
+    nocache_headers();
+    $email = trim( ecolefortin_contact_input( 'email' ) );
+    $text = sanitize_textarea_field( ecolefortin_contact_input( 'message' ) );
+    $values = array( 'email' => $email, 'text' => $text );
+    $nonce = ecolefortin_contact_input( 'ef_contact_nonce' );
+
+    if ( ! wp_verify_nonce( $nonce, 'ecolefortin_contact' ) ) {
+        ecolefortin_contact_error(
+            'La session du formulaire a expiré. Réessayez ci-dessous.',
+            $values,
+            403
+        );
+        return;
+    }
+
+    if ( ecolefortin_contact_input( 'website' ) !== '' ) {
+        ecolefortin_contact_error( 'L’envoi a été refusé.', $values );
+        return;
+    }
+
+    if ( ! is_email( $email ) || trim( $text ) === '' ) {
+        ecolefortin_contact_error(
+            'Indiquez votre courriel et écrivez un message avant d’envoyer.',
+            $values
+        );
+        return;
+    }
+
+    if ( strlen( $text ) > 20000 ) {
+        ecolefortin_contact_error( 'Votre message est trop long.', $values );
+        return;
+    }
+
+    $address = $_SERVER['REMOTE_ADDR'] ?? '';
+    $rate_key = 'ef_contact_' . wp_hash( $address );
+
+    if ( get_transient( $rate_key ) ) {
+        ecolefortin_contact_error(
+            'Veuillez patienter une minute avant d’envoyer un autre message.',
+            $values,
+            429
+        );
+        return;
+    }
+
+    $recipient = ecolefortin_contact_recipient();
+
+    if ( ! is_email( $recipient ) ) {
+        ecolefortin_contact_error(
+            'Le formulaire est indisponible. Veuillez nous contacter par téléphone.',
+            $values,
+            503
+        );
+        return;
+    }
+
+    $body = "Nouveau message depuis la page Contact\n\n"
+        . 'Courriel : ' . sanitize_email( $email ) . "\n\n"
+        . $text;
+    $headers = array(
+        'Content-Type: text/plain; charset=UTF-8',
+        'Reply-To: ' . sanitize_email( $email ),
+    );
+    $sender = 'wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST );
+
+    if ( ! is_email( $sender ) ) {
+        $sender = sanitize_email( get_option( 'admin_email' ) );
+    }
+
+    if ( is_email( $sender ) ) {
+        $headers[] = 'From: École de musique Fortin <' . $sender . '>';
+    }
+
+    $sent = wp_mail(
+        $recipient,
+        'Message du formulaire Contact',
+        $body,
+        $headers
+    );
+
+    if ( ! $sent ) {
+        ecolefortin_contact_error(
+            'Le message n’a pas pu être envoyé. Réessayez ou appelez-nous.',
+            $values,
+            503
+        );
+        return;
+    }
+
+    set_transient( $rate_key, true, MINUTE_IN_SECONDS );
+    $url = add_query_arg( 'contact', 'sent', get_permalink() );
+    wp_safe_redirect( $url . '#contact-form', 303 );
+    exit;
+}
+add_action( 'template_redirect', 'ecolefortin_submit_contact' );
+
+function ecolefortin_render_contact_form( $html ) {
+    if ( ! str_contains( $html, 'data-ef-contact-form' ) ) {
+        return $html;
+    }
+
+    $state = $GLOBALS['ecolefortin_contact_state'] ?? array();
+    $status = '';
+
+    if ( ! empty( $state['message'] ) ) {
+        $status = '<p class="ef-contact-status is-error" role="alert">'
+            . esc_html( $state['message'] ) . '</p>';
+    } elseif ( ( $_GET['contact'] ?? '' ) === 'sent' ) {
+        $status = '<p class="ef-contact-status" role="status">'
+            . 'Votre message a bien été envoyé. Merci de nous avoir écrit.'
+            . '</p>';
+    }
+
+    return strtr(
+        $html,
+        array(
+            '{{contact_action}}'  => esc_url( get_permalink() ),
+            '{{contact_nonce}}'   => esc_attr(
+                wp_create_nonce( 'ecolefortin_contact' )
+            ),
+            '{{contact_email}}'   => esc_attr( $state['email'] ?? '' ),
+            '{{contact_message}}' => esc_textarea( $state['text'] ?? '' ),
+            '{{contact_status}}'  => $status,
+        )
+    );
+}
+add_filter( 'render_block_core/html', 'ecolefortin_render_contact_form' );
+
+/* Chemins des images sans domaine. */
+function ecolefortin_relative_image_paths( $value ) {
+    $origins = array_unique( array( home_url(), site_url() ) );
+
+    foreach ( $origins as $origin ) {
+        $host = wp_parse_url( $origin, PHP_URL_HOST );
+        $port = wp_parse_url( $origin, PHP_URL_PORT );
+        $authority = $host . ( $port ? ':' . $port : '' );
+        $pattern = '~(?:https?:)?//' . preg_quote( $authority, '~' )
+            . '(?=/)~i';
+        $value = preg_replace( $pattern, '', $value );
+    }
+
+    return $value;
+}
+
+function ecolefortin_relative_image_attributes( $attributes ) {
+    foreach ( array( 'src', 'srcset' ) as $attribute ) {
+        if ( isset( $attributes[ $attribute ] ) ) {
+            $attributes[ $attribute ] = ecolefortin_relative_image_paths(
+                $attributes[ $attribute ]
+            );
+        }
+    }
+
+    return $attributes;
+}
+add_filter(
+    'wp_get_attachment_image_attributes',
+    'ecolefortin_relative_image_attributes'
+);
+
+function ecolefortin_relative_image_markup( $html ) {
+    if ( ! str_contains( $html, '<img' ) && ! str_contains( $html, '<source' ) ) {
+        return $html;
+    }
+
+    $tags = new WP_HTML_Tag_Processor( $html );
+
+    while ( $tags->next_tag() ) {
+        if ( ! in_array( $tags->get_tag(), array( 'IMG', 'SOURCE' ), true ) ) {
+            continue;
+        }
+
+        foreach ( array( 'src', 'srcset' ) as $attribute ) {
+            $value = $tags->get_attribute( $attribute );
+
+            if ( is_string( $value ) ) {
+                $tags->set_attribute(
+                    $attribute,
+                    ecolefortin_relative_image_paths( $value )
+                );
+            }
+        }
+    }
+
+    return $tags->get_updated_html();
+}
+add_filter( 'render_block', 'ecolefortin_relative_image_markup', 20 );
+add_filter( 'wp_content_img_tag', 'ecolefortin_relative_image_markup', 20 );
